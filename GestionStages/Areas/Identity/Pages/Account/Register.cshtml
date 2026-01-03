@@ -1,0 +1,74 @@
+﻿@page
+@model RegisterModel
+@{
+    ViewData["Title"] = "Register";
+}
+
+<div class="auth-wrap">
+    <div class="auth-card mx-auto" style="max-width:520px;">
+
+        <!-- HEADER -->
+        <div class="auth-header text-center">
+            <h1 class="auth-title">Créer un compte</h1>
+            <p class="auth-subtitle">
+                Rejoignez GestionStages et commencez dès maintenant.
+            </p>
+        </div>
+
+        <!-- FORM -->
+        <form id="registerForm"
+              asp-route-returnUrl="@Model.ReturnUrl"
+              method="post"
+              class="auth-form">
+
+            <div asp-validation-summary="ModelOnly"
+                 class="alert alert-danger py-2 mb-3"
+                 role="alert"></div>
+
+            <div class="form-floating mb-3">
+                <input asp-for="Input.Email"
+                       class="form-control auth-input"
+                       autocomplete="username"
+                       aria-required="true"
+                       placeholder="name@example.com" />
+                <label asp-for="Input.Email">Email</label>
+                <span asp-validation-for="Input.Email" class="text-danger"></span>
+            </div>
+
+            <div class="form-floating mb-3">
+                <input asp-for="Input.Password"
+                       class="form-control auth-input"
+                       autocomplete="new-password"
+                       aria-required="true"
+                       placeholder="password" />
+                <label asp-for="Input.Password">Mot de passe</label>
+                <span asp-validation-for="Input.Password" class="text-danger"></span>
+            </div>
+
+            <div class="form-floating mb-4">
+                <input asp-for="Input.ConfirmPassword"
+                       class="form-control auth-input"
+                       autocomplete="new-password"
+                       aria-required="true"
+                       placeholder="password" />
+                <label asp-for="Input.ConfirmPassword">Confirmer le mot de passe</label>
+                <span asp-validation-for="Input.ConfirmPassword" class="text-danger"></span>
+            </div>
+
+            <button id="registerSubmit"
+                    type="submit"
+                    class="btn btn-main w-100 auth-btn">
+                S’inscrire
+            </button>
+
+            <div class="auth-hint mt-4">
+                Déjà un compte ?
+                <a asp-page="./Login">Se connecter</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,804 @@
+/* ===============================
+   THEME (Matcha Palette)
+================================ */
+:root {
+    --almond: #D6BD98;
+    --matcha: #677D6A;
+    --forest: #40534C;
+    --eclipse: #1A3636;
+    --bg: #F3F0EA; /* fond clair neutre */
+    --surface: #FFFFFF; /* cartes */
+    --text: #1A3636; /* texte principal */
+    --muted: rgba(26,54,54,.72);
+    --radius: 18px;
+    --radius-lg: 26px;
+    --shadow-sm: 0 6px 18px rgba(26,54,54,.10);
+    --shadow-md: 0 12px 30px rgba(26,54,54,.14);
+    --ring: 0 0 0 3px rgba(214,189,152,.35);
+    --transition: 220ms ease;
+}
+
+/* ===============================
+   BASE
+================================ */
+html {
+    font-size: 15px;
+}
+
+body {
+    margin-bottom: 60px;
+    background: radial-gradient(900px 450px at 15% 0%, rgba(214,189,152,.25), transparent 60%), radial-gradient(900px 450px at 90% 20%, rgba(103,125,106,.18), transparent 55%), var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, sans-serif;
+}
+
+/* liens */
+a {
+    color: var(--forest);
+}
+
+    a:hover {
+        color: var(--eclipse);
+    }
+
+/* ===============================
+   CARDS (Bootstrap friendly)
+================================ */
+.custom-card {
+    border: 1px solid rgba(26,54,54,.08);
+    border-radius: var(--radius);
+    background: rgba(255,255,255,.85);
+    backdrop-filter: blur(6px);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+    transition: transform var(--transition), box-shadow var(--transition);
+}
+
+    .custom-card:hover {
+        transform: translateY(-3px);
+        box-shadow: var(--shadow-md);
+    }
+
+.custom-header {
+    background: linear-gradient(135deg, var(--forest), var(--eclipse));
+    color: #F6F2EA;
+    font-weight: 700;
+    letter-spacing: .2px;
+    padding: .9rem 1.1rem;
+}
+
+/* ===============================
+   TABLE
+================================ */
+.custom-table {
+    border-radius: var(--radius);
+    overflow: hidden;
+}
+
+    .custom-table thead {
+        background: rgba(214,189,152,.55);
+        color: var(--eclipse);
+    }
+
+        .custom-table thead th {
+            border-bottom: 1px solid rgba(26,54,54,.12) !important;
+            font-weight: 700;
+        }
+
+    .custom-table tbody tr {
+        transition: background var(--transition), transform var(--transition);
+    }
+
+        .custom-table tbody tr:hover {
+            background: rgba(103,125,106,.10);
+        }
+
+/* ===============================
+   STATUS BADGES
+================================ */
+.badge-wait,
+.badge-accept,
+.badge-refuse {
+    border-radius: 999px;
+    padding: .35rem .6rem;
+    font-weight: 700;
+    letter-spacing: .2px;
+    border: 1px solid rgba(26,54,54,.12);
+}
+
+.badge-wait {
+    background: rgba(214,189,152,.55);
+    color: var(--eclipse);
+}
+
+.badge-accept {
+    background: rgba(103,125,106,.22);
+    color: var(--eclipse);
+}
+
+.badge-refuse {
+    background: rgba(64,83,76,.18);
+    color: var(--eclipse);
+}
+
+/* ===============================
+   HOME (Hero + Features)
+================================ */
+.hero-dark {
+    padding: 72px 0;
+    background: radial-gradient(700px 380px at 20% 15%, rgba(214,189,152,.25), transparent 55%), radial-gradient(700px 380px at 85% 30%, rgba(103,125,106,.25), transparent 60%), linear-gradient(135deg, var(--eclipse), var(--forest));
+    color: #F6F2EA;
+    border-bottom: 1px solid rgba(255,255,255,.08);
+}
+
+.hero-title {
+    font-weight: 800;
+    letter-spacing: -.3px;
+    line-height: 1.1;
+    font-size: clamp(2rem, 3.3vw, 3rem);
+    margin-bottom: .9rem;
+}
+
+.hero-text {
+    color: rgba(246,242,234,.86);
+    font-size: 1.06rem;
+    max-width: 520px;
+}
+
+.features-dark {
+    padding: 56px 0;
+}
+
+.feature-card-dark {
+    border-radius: var(--radius-lg);
+    background: rgba(255,255,255,.82);
+    border: 1px solid rgba(26,54,54,.08);
+    box-shadow: var(--shadow-sm);
+    padding: 22px 22px;
+    height: 100%;
+    transition: transform var(--transition), box-shadow var(--transition);
+}
+
+    .feature-card-dark:hover {
+        transform: translateY(-4px);
+        box-shadow: var(--shadow-md);
+    }
+
+.feature-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+    background: rgba(214,189,152,.55);
+    border: 1px solid rgba(26,54,54,.10);
+    margin-bottom: 14px;
+    font-size: 1.25rem;
+}
+
+.feature-title {
+    font-weight: 800;
+    color: var(--eclipse);
+    margin-bottom: 6px;
+}
+
+.feature-text {
+    color: var(--muted);
+    line-height: 1.55;
+}
+
+/* ===============================
+   BUTTONS
+================================ */
+.btn-main {
+    background: linear-gradient(135deg, var(--almond), rgba(214,189,152,.85));
+    color: var(--eclipse);
+    border: 1px solid rgba(26,54,54,.18);
+    font-weight: 800;
+    border-radius: 999px;
+    padding: .6rem 1.05rem;
+    box-shadow: 0 10px 22px rgba(26,54,54,.18);
+    transition: transform var(--transition), filter var(--transition), box-shadow var(--transition);
+}
+
+    .btn-main:hover {
+        transform: translateY(-2px);
+        filter: brightness(1.03);
+        box-shadow: 0 14px 28px rgba(26,54,54,.22);
+    }
+
+    .btn-main:focus {
+        box-shadow: var(--ring);
+    }
+
+.btn-outline-light {
+    border-radius: 999px;
+    padding: .6rem 1.05rem;
+    font-weight: 800;
+    border: 1px solid rgba(246,242,234,.55);
+    color: #F6F2EA;
+    background: transparent;
+    transition: background var(--transition), transform var(--transition);
+}
+
+    .btn-outline-light:hover {
+        background: rgba(246,242,234,.14);
+        transform: translateY(-2px);
+    }
+
+    .btn-outline-light:focus {
+        box-shadow: 0 0 0 3px rgba(246,242,234,.25);
+    }
+
+/* ===============================
+   HOME TEXT TITLES (if needed elsewhere)
+================================ */
+.home-title {
+    color: var(--eclipse);
+    font-weight: 800;
+}
+
+.home-text {
+    color: var(--muted);
+    font-size: 1.05rem;
+}
+/* ===============================
+   NAVBAR – Matcha Style
+================================ */
+.navbar {
+    background: linear-gradient(135deg, var(--eclipse), var(--forest));
+    box-shadow: 0 10px 28px rgba(26,54,54,.35);
+    padding: .75rem 1.2rem;
+}
+
+.navbar-brand {
+    font-weight: 800;
+    letter-spacing: .3px;
+    color: var(--almond) !important;
+    font-size: 1.15rem;
+}
+
+    .navbar-brand:hover {
+        color: #F6F2EA !important;
+    }
+
+.navbar-nav .nav-link {
+    color: rgba(246,242,234,.85) !important;
+    font-weight: 600;
+    padding: .5rem .9rem;
+    border-radius: 999px;
+    transition: background 200ms ease, color 200ms ease;
+}
+
+    .navbar-nav .nav-link:hover {
+        background: rgba(214,189,152,.22);
+        color: #F6F2EA !important;
+    }
+
+    /* lien actif */
+    .navbar-nav .nav-link.active {
+        background: rgba(214,189,152,.35);
+        color: var(--eclipse) !important;
+    }
+
+/* version sticky (optionnelle) */
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 999;
+}
+/* ===============================
+   HERO – Modern Matcha
+================================ */
+.hero-modern {
+    padding: 76px 0;
+    background: radial-gradient(900px 420px at 12% 10%, rgba(214,189,152,.26), transparent 58%), radial-gradient(850px 420px at 90% 25%, rgba(103,125,106,.22), transparent 60%), linear-gradient(135deg, var(--eclipse), var(--forest));
+    color: #F6F2EA;
+    border-radius: 26px;
+    margin: 22px auto;
+    box-shadow: 0 18px 50px rgba(26,54,54,.28);
+    overflow: hidden;
+    position: relative;
+}
+
+    /* petite texture / lumière */
+    .hero-modern::after {
+        content: "";
+        position: absolute;
+        inset: -2px;
+        background: linear-gradient(120deg, rgba(255,255,255,.06), transparent 35%, rgba(255,255,255,.04));
+        pointer-events: none;
+    }
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1.2fr .9fr;
+    gap: 32px;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+}
+
+@media (max-width: 992px) {
+    .hero-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-right {
+        order: -1;
+        text-align: center;
+    }
+}
+
+.hero-pill {
+    display: inline-flex;
+    gap: 8px;
+    align-items: center;
+    padding: .45rem .8rem;
+    border-radius: 999px;
+    border: 1px solid rgba(246,242,234,.22);
+    background: rgba(246,242,234,.08);
+    color: rgba(246,242,234,.92);
+    font-weight: 700;
+    letter-spacing: .2px;
+    margin-bottom: 14px;
+}
+
+.hero-title {
+    font-weight: 900;
+    letter-spacing: -.6px;
+    line-height: 1.05;
+    font-size: clamp(2.2rem, 3.5vw, 3.35rem);
+    margin-bottom: 14px;
+}
+
+.hero-text {
+    color: rgba(246,242,234,.86);
+    font-size: 1.08rem;
+    max-width: 560px;
+    line-height: 1.6;
+}
+
+.hero-actions {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-top: 22px;
+}
+
+/* bouton secondaire plus élégant */
+.btn-ghost {
+    border-radius: 999px;
+    padding: .6rem 1.05rem;
+    font-weight: 800;
+    border: 1px solid rgba(246,242,234,.45);
+    color: rgba(246,242,234,.92);
+    background: rgba(246,242,234,.06);
+    transition: transform 220ms ease, background 220ms ease;
+}
+
+    .btn-ghost:hover {
+        background: rgba(246,242,234,.12);
+        transform: translateY(-2px);
+    }
+
+/* stats */
+.hero-stats {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-top: 26px;
+}
+
+.stat {
+    min-width: 110px;
+    padding: 12px 14px;
+    border-radius: 16px;
+    border: 1px solid rgba(246,242,234,.18);
+    background: rgba(255,255,255,.06);
+    backdrop-filter: blur(6px);
+}
+
+.stat-num {
+    font-weight: 900;
+    color: var(--almond);
+    font-size: 1.05rem;
+}
+
+.stat-label {
+    color: rgba(246,242,234,.78);
+    font-weight: 600;
+    font-size: .9rem;
+}
+
+/* image */
+.hero-right {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.hero-illustration {
+    width: min(420px, 100%);
+    height: auto;
+    filter: drop-shadow(0 22px 35px rgba(0,0,0,.30));
+    transform: translateY(6px);
+}
+/* Footer clean */
+.footer {
+    border-top: none !important;
+    padding: 22px 0;
+    color: rgba(26,54,54,.65) !important;
+}
+
+/* enlever aussi la bordure de la navbar si tu veux */
+.navbar {
+    border-bottom: none !important;
+}
+
+
+/* ===============================
+   FEATURES – Modern Matcha
+================================ */
+.features-modern {
+    padding: 64px 0 72px;
+}
+
+.features-head {
+    text-align: center;
+    max-width: 720px;
+    margin: 0 auto 34px;
+}
+
+.features-title {
+    color: var(--eclipse);
+    font-weight: 900;
+    letter-spacing: -.3px;
+    margin-bottom: 10px;
+}
+
+.features-subtitle {
+    color: rgba(26,54,54,.72);
+    font-size: 1.05rem;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* grid responsive */
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+@media (max-width: 992px) {
+    .features-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* card */
+.feature {
+    position: relative;
+    border-radius: 26px;
+    padding: 26px 24px 22px;
+    background: rgba(255,255,255,.82);
+    border: 1px solid rgba(26,54,54,.08);
+    box-shadow: 0 14px 34px rgba(26,54,54,.10);
+    transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+    overflow: hidden;
+}
+
+    /* light gradient in corner */
+    .feature::before {
+        content: "";
+        position: absolute;
+        inset: -2px;
+        background: radial-gradient(420px 240px at 15% 0%, rgba(214,189,152,.22), transparent 55%), radial-gradient(380px 220px at 95% 25%, rgba(103,125,106,.14), transparent 60%);
+        pointer-events: none;
+    }
+
+    .feature:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 22px 48px rgba(26,54,54,.16);
+        border-color: rgba(214,189,152,.55);
+    }
+
+/* icon badge */
+.feature-badge {
+    width: 54px;
+    height: 54px;
+    border-radius: 18px;
+    display: grid;
+    place-items: center;
+    font-size: 1.25rem;
+    background: rgba(214,189,152,.55);
+    border: 1px solid rgba(26,54,54,.10);
+    box-shadow: 0 12px 26px rgba(26,54,54,.10);
+    margin-bottom: 16px;
+    position: relative;
+    z-index: 1;
+}
+
+.feature-title {
+    position: relative;
+    z-index: 1;
+    color: var(--eclipse);
+    font-weight: 900;
+    margin: 0 0 8px;
+}
+
+.feature-text {
+    position: relative;
+    z-index: 1;
+    color: rgba(26,54,54,.72);
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* petit effet "bar" sur le côté */
+.feature::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 18px;
+    bottom: 18px;
+    width: 5px;
+    border-radius: 999px;
+    background: linear-gradient(180deg, var(--almond), rgba(103,125,106,.55));
+    opacity: .9;
+}
+.hero-illustration {
+    width: min(420px, 100%);
+    height: auto;
+    filter: drop-shadow(0 22px 35px rgba(0,0,0,.28));
+    transform: translateY(6px);
+}
+
+/* bouton postuler cohérent avec la palette */
+.btn-postuler {
+    background: linear-gradient(135deg, var(--matcha), var(--forest));
+    color: #F6F2EA;
+    border: 1px solid rgba(246,242,234,.18);
+    border-radius: 999px;
+    padding: .55rem 1rem;
+    font-weight: 800;
+    transition: transform 220ms ease, filter 220ms ease, box-shadow 220ms ease;
+    box-shadow: 0 10px 22px rgba(26,54,54,.18);
+}
+
+    .btn-postuler:hover {
+        transform: translateY(-2px);
+        filter: brightness(1.05);
+        color: #F6F2EA;
+    }
+
+/* limiter la description à 2 lignes (pour éviter les paragraphes énormes) */
+.truncate-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+/* ===== Boutons action candidature ===== */
+.btn-action {
+    background-color: var(--almond);
+    color: var(--eclipse);
+    border: none;
+    border-radius: 22px;
+    padding: 6px 18px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: all 0.25s ease;
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.08);
+}
+
+    .btn-action:hover {
+        background-color: var(--matcha);
+        color: #ffffff;
+        transform: translateY(-1px);
+    }
+
+/* Petit espace entre les boutons */
+.btn-space {
+    margin-right: 8px;
+}
+
+/* ===============================
+   AUTH (Register/Login) – Matcha
+================================ */
+.auth-wrap {
+    padding: 42px 0 70px;
+}
+
+.auth-card {
+    border-radius: 26px;
+    background: radial-gradient(700px 300px at 10% 0%, rgba(214,189,152,.20), transparent 60%), radial-gradient(700px 300px at 90% 20%, rgba(103,125,106,.16), transparent 60%), rgba(255,255,255,.82);
+    border: 1px solid rgba(26,54,54,.10);
+    box-shadow: 0 22px 55px rgba(26,54,54,.14);
+    overflow: hidden;
+}
+
+.auth-header {
+    padding: 24px 26px;
+    background: linear-gradient(135deg, var(--eclipse), var(--forest));
+    color: #F6F2EA;
+}
+
+.auth-title {
+    margin: 0;
+    font-weight: 900;
+    letter-spacing: -.4px;
+}
+
+.auth-subtitle {
+    margin: 6px 0 0;
+    color: rgba(246,242,234,.86);
+}
+
+.auth-grid {
+    display: grid;
+    grid-template-columns: 1fr 0.95fr;
+    gap: 0;
+}
+
+@media (max-width: 992px) {
+    .auth-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .auth-side {
+        border-left: none !important;
+        border-top: 1px solid rgba(26,54,54,.08);
+    }
+}
+
+.auth-form {
+    padding: 24px 26px 26px;
+}
+
+.auth-input {
+    border-radius: 16px !important;
+    border: 1px solid rgba(26,54,54,.12) !important;
+    box-shadow: none !important;
+}
+
+    .auth-input:focus {
+        border-color: rgba(214,189,152,.85) !important;
+        box-shadow: var(--ring) !important;
+    }
+
+.auth-btn {
+    padding: .72rem 1rem;
+    font-weight: 900;
+}
+
+.auth-hint {
+    color: rgba(26,54,54,.72);
+    font-weight: 600;
+    text-align: center;
+}
+
+    .auth-hint a {
+        font-weight: 900;
+        text-decoration: none;
+        border-bottom: 2px solid rgba(214,189,152,.55);
+    }
+
+        .auth-hint a:hover {
+            border-bottom-color: rgba(214,189,152,.9);
+        }
+
+/* right side */
+.auth-side {
+    padding: 24px 26px 26px;
+    border-left: 1px solid rgba(26,54,54,.08);
+    background: rgba(255,255,255,.55);
+}
+
+.auth-side-title {
+    margin: 0 0 6px;
+    font-weight: 900;
+    color: var(--eclipse);
+}
+
+.auth-side-text {
+    margin: 0;
+    color: rgba(26,54,54,.72);
+}
+
+.auth-divider {
+    height: 1px;
+    background: rgba(26,54,54,.10);
+    margin: 16px 0;
+}
+
+.auth-note {
+    padding: 12px 14px;
+    border-radius: 16px;
+    background: rgba(214,189,152,.20);
+    border: 1px solid rgba(26,54,54,.08);
+    color: rgba(26,54,54,.80);
+}
+
+    .auth-note a {
+        color: var(--eclipse);
+        font-weight: 900;
+        text-decoration: underline;
+    }
+
+/* ghost button uses your palette */
+.btn-ghost {
+    border-radius: 999px;
+    padding: .6rem 1rem;
+    font-weight: 900;
+    border: 1px solid rgba(26,54,54,.18);
+    background: rgba(246,242,234,.35);
+    color: var(--eclipse);
+    transition: transform 220ms ease, background 220ms ease;
+}
+
+    .btn-ghost:hover {
+        transform: translateY(-2px);
+        background: rgba(214,189,152,.25);
+    }
+.auth-link {
+    color: rgba(26,54,54,.75);
+    font-weight: 800;
+    text-decoration: none;
+    border-bottom: 2px solid rgba(214,189,152,.45);
+}
+
+    .auth-link:hover {
+        color: var(--eclipse);
+        border-bottom-color: rgba(214,189,152,.9);
+    }
+
+.auth-remember {
+    color: rgba(26,54,54,.72);
+    font-weight: 700;
+}
+
+/* ===============================
+   PROFILE PAGE – Matcha
+================================ */
+.profile-card {
+    max-width: 920px;
+}
+
+.profile-chip {
+    font-weight: 800;
+    padding: .35rem .7rem;
+    border-radius: 999px;
+    background: rgba(214,189,152,.22);
+    border: 1px solid rgba(246,242,234,.20);
+    color: #F6F2EA;
+}
+
+.profile-subtitle {
+    margin: 0 0 10px;
+    color: rgba(26,54,54,.72);
+    font-weight: 600;
+}
+
+.profile-label {
+    font-weight: 800;
+    color: var(--eclipse);
+}
+
+.profile-input {
+    border-radius: 16px !important;
+    border: 1px solid rgba(26,54,54,.12) !important;
+    box-shadow: none !important;
+    padding: .85rem .95rem;
+}
+
+    .profile-input:focus {
+        border-color: rgba(214,189,152,.85) !important;
+        box-shadow: var(--ring) !important;
+    }
+
+.profile-note {
+    color: rgba(26,54,54,.68);
+    font-weight: 600;
+}

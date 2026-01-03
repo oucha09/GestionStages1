@@ -1,0 +1,72 @@
+﻿@model IEnumerable<GestionStages.Models.Candidature>
+
+<div class="container mt-5">
+    <div class="card custom-card shadow">
+        <div class="card-header custom-header">
+            <h4 class="mb-0">Liste des candidatures</h4>
+        </div>
+
+        <div class="card-body">
+            <table class="table custom-table table-borderless">
+                <thead>
+                    <tr>
+                        <th>Offre de stage</th>
+                        <th>Date</th>
+                        <th>Statut</th>
+                        <th>Action</th>
+
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@item.OffreStage?.Titre</td>
+                            <td>@item.DateCandidature.ToString("dd/MM/yyyy")</td>
+                            <td>
+                                @if (item.Statut != null && item.Statut.ToLower().Contains("accept"))
+                                {
+                                    <span class="badge badge-accept">Acceptée</span>
+                                }
+                                else if (item.Statut != null && item.Statut.ToLower().Contains("refus"))
+                                {
+                                    <span class="badge badge-refuse">Refusée</span>
+                                }
+                                else
+                                {
+                                    <span class="badge badge-wait">En attente</span>
+                                }
+                            </td>
+
+                            <td>
+                                @if (item.Statut == "En attente")
+                                {
+                                    <a asp-action="Accepter"
+                                       asp-route-id="@item.Id"
+                                       class="btn btn-sm btn-main me-2">
+                                        Accepter
+                                    </a>
+
+                                    <a asp-action="Refuser"
+                                       asp-route-id="@item.Id"
+                                       class="btn btn-sm btn-main me-2">
+                                        Refuser
+                                    </a>
+                                }
+                            </td>
+
+                        </tr>
+                    }
+                </tbody>
+            </table>
+
+            @if (!Model.Any())
+            {
+                <div class="alert mt-3" style="background-color:#FDE8D3">
+                    Aucune candidature trouvée.
+                </div>
+            }
+        </div>
+    </div>
+</div>

@@ -1,0 +1,50 @@
+﻿@model IEnumerable<GestionStages.Models.OffreStage>
+
+@{
+    ViewData["Title"] = "Liste des offres";
+}
+
+<div class="custom-card">
+    <div class="custom-header d-flex align-items-center justify-content-between">
+        <h2 class="m-0">Liste des offres de stage</h2>
+
+        <a asp-action="Create" class="btn btn-main">
+            + Créer une nouvelle offre
+        </a>
+    </div>
+
+    <div class="p-3 p-md-4">
+        <div class="table-responsive">
+            <table class="table custom-table align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th style="min-width:180px;">Titre</th>
+                        <th>Description</th>
+                        <th style="width:140px;">EntrepriseId</th>
+                        <th style="width:160px;" class="text-center">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td class="fw-semibold">@item.Titre</td>
+                            <td class="text-muted">
+                                <span class="truncate-2">@item.Description</span>
+                            </td>
+                            <td>@item.EntrepriseId</td>
+                            <td class="text-center">
+                                <form asp-controller="Candidatures" asp-action="Postuler" method="post" class="d-inline">
+                                    <input type="hidden" name="offreStageId" value="@item.Id" />
+                                    <button type="submit" class="btn btn-postuler">
+                                        Postuler
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

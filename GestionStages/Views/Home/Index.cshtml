@@ -1,0 +1,95 @@
+﻿@{
+    ViewData["Title"] = "Accueil";
+}
+
+<!-- HERO -->
+<section class="hero-modern">
+    <div class="container hero-grid">
+
+        <div class="hero-left">
+            <span class="hero-pill">🎓 Plateforme de stages</span>
+
+            <h1 class="hero-title">
+                Trouvez le stage <br />qui vous correspond
+            </h1>
+
+            <p class="hero-text">
+                Plateforme de gestion des stages permettant aux étudiants
+                de consulter des offres variées, postuler facilement
+                et suivre leurs candidatures.
+            </p>
+
+            <div class="hero-actions">
+                <a asp-controller="OffreStages" asp-action="Index" class="btn btn-main">
+                    Voir les offres
+                </a>
+                <a asp-controller="Candidatures" asp-action="Index" class="btn btn-ghost">
+                    Mes candidatures
+                </a>
+            </div>
+
+            <div class="hero-stats">
+                <div class="stat">
+                    <div class="stat-num">+200</div>
+                    <div class="stat-label">Offres</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-num">Suivi</div>
+                    <div class="stat-label">Candidatures</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-num">Rapide</div>
+                    <div class="stat-label">Postulation</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="hero-right">
+            <!-- Remplace juste l’image ici -->
+            <img src="~/images/4.svg" class="hero-illustration" alt="Illustration stage" />
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- FEATURES -->
+<section class="features-modern">
+    <div class="container">
+        <div class="features-head">
+            <h2 class="features-title">Pourquoi utiliser GestionStages ?</h2>
+            <p class="features-subtitle">
+                Une expérience simple, claire et efficace pour trouver et suivre vos stages.
+            </p>
+        </div>
+
+        <div class="features-grid">
+
+            <article class="feature">
+                <div class="feature-badge">🎯</div>
+                <h3 class="feature-title">Stages Variés</h3>
+                <p class="feature-text">
+                    Des opportunités de stage dans différents domaines adaptés à votre formation.
+                </p>
+            </article>
+
+            <article class="feature">
+                <div class="feature-badge">🤝</div>
+                <h3 class="feature-title">Accompagnement</h3>
+                <p class="feature-text">
+                    Un suivi clair et structuré des candidatures pour faciliter votre recherche.
+                </p>
+            </article>
+
+            <article class="feature">
+                <div class="feature-badge">🌐</div>
+                <h3 class="feature-title">Réseau Pro</h3>
+                <p class="feature-text">
+                    Connectez-vous avec des entreprises et développez votre réseau professionnel.
+                </p>
+            </article>
+
+        </div>
+    </div>
+</section>
